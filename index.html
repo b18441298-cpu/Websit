@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>SMP KR PELANGI KASIH - SEKOLAH PENGGERAK</title>
+  <style>
+    /* ==================================== */
+    /* KONFIGURASI VARIABEL WARNA */
+    /* ==================================== */
+    :root {
+      --primary-color: #800000;
+      --secondary-color: #6D4C41;
+      --accent-color: #A0522D;
+      --bg-color: #f5f5f5;
+      --card-bg: #ffffff;
+      --text-color: #333333;
+      --text-muted: #666666;
+      --shadow-color: rgba(0, 0, 0, 0.1);
+      --section-bg: #f9f9f9;
+      --border-color: #ddd;
+      --highlight-color: #fff9c4;
+    }
+
+    /* Mode Gelap */
+    body.dark-mode {
+      --primary-color: #ff5252;
+      --secondary-color: #a1887f;
+      --accent-color: #d7ccc8;
+      --bg-color: #121212;
+      --card-bg: #1e1e1e;
+      --text-color: #e0e0e0;
+      --text-muted: #aaaaaa;
+      --shadow-color: rgba(0, 0, 0, 0.5);
+      --section-bg: #181818;
+      --border-color: #333;
+      --highlight-color: #5a4f00;
+    }
+
+    body.dark-mode nav {
+      background-color: #5a0000;
+    }
+
+    /* ==================================== */
+    /* Gaya Global */
+    /* ==================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-y: scroll;
+      min-height: 100vh;
+    }
+
+    /* === WRAPPER UNTUK SCALING 0.5X (TETAP) === */
+    #page-wrapper {
+      width: 200vw;
+      overflow-x: hidden;
+      transform: scale(0.5);
+      transform-origin: top left;
+      height: auto;
+      padding-bottom: 100px;
+    }
+    /* ======================================= */
+
+    /* ==================================== */
+    /* Navigasi (Tipis & Lurus) */
+    /* ==================================== */
+    nav {
+      background-color: #800000;
+      padding: 10px 0;
+      box-shadow: 0 2px 5px var(--shadow-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: background-color 0.3s ease;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .nav-left {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-left a {
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      white-space: nowrap;
+    }
+
+    .nav-left a:hover {
+      border-bottom: 2px solid #ffd700;
+      color: #fff9c4;
+      opacity: 0.9;
+    }
+
+    .nav-left a.active {
+      font-weight: 700;
+      border-bottom: 2px solid white;
+      transform: scale(1.05);
+    }
+
+    /* Container Kanan (Search + Toggle) */
+    .nav-right-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Search Box */
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      padding: 6px 15px;
+      border: none;
+      border-radius: 20px;
+      width: 180px;
+      font-size: 13px;
+      background-color: rgba(255, 255, 255, 0.9);
+      transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      width: 200px;
+      background-color: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+    }
+
+    /* Tombol Toggle Theme */
+    .theme-toggle-btn {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      color: white;
+      cursor: pointer;
+      font-size: 15px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .theme-toggle-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: rotate(360deg) scale(1.1);
+    }
+
+    /* Dropdown Styles */
+    .dropdown { position: relative; }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #800000;
+      min-width: 190px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      z-index: 1;
+      top: 100%;
+      left: 0;
+      border-radius: 0 0 5px 5px;
+      padding-top: 5px;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+    }
+    body.dark-mode .dropdown-content { background-color: #5a0000; }
+    .dropdown-content a {
+      color: white;
+      padding: 8px 16px;
+      text-decoration: none;
+      display: block;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .dropdown-content a:hover { background-color: var(--secondary-color); }
+    .dropdown:hover .dropdown-content { display: block; opacity: 1; transform: translateY(0); }
+    .dropdown-btn { display: flex; align-items: center; gap: 4px; cursor: pointer; transition: color 0.2s ease; }
+
+    /* ==================================== */
+    /* SECTION HERO, STATS, CONTENT */
+    /* ==================================== */
+    .hero {
+      position: relative;
+      height: 500px;
+      background-image: url('https://files.catbox.moe/vg9my9.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-content {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px 40px;
+      border-radius: 10px;
+      backdrop-filter: blur(2px);
+      transition: backdrop-filter 0.3s ease;
+    }
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+      animation: slideDownFade 1s cubic-bezier(0.23, 1, 0.32, 1) 0.5s forwards;
+      opacity: 0;
+      transform: translateY(-50px);
+    }
+    .hero p {
+      opacity: 0;
+      animation: slideUpFade 1s cubic-bezier(0.23, 1, 0.32, 1) 0.7s forwards;
+      transform: translateY(20px);
+    }
+    .watermark {
+      position: absolute;
+      bottom: -100px;
+      right: -100px;
+      font-size: 200px;
+      color: rgba(255,255,255,0.1);
+      transform: rotate(-20deg);
+      pointer-events: none;
+    }
+    .scroll-down {
+      position: absolute;
+      bottom: 20px;
+      font-size: 30px;
+      color: white;
+      text-decoration: none;
+      animation: bounce 2s infinite;
+      transition: color 0.2s ease;
+    }
+    .scroll-down:hover { color: var(--primary-color); }
+
+    /* Stats */
+    .stats-container {
+      max-width: 1200px;
+      margin: -60px auto 30px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 4px 6px var(--shadow-color), 0 1px 3px var(--shadow-color);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+      will-change: transform;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 140px;
+    }
+    .stat-card:hover {
+      transform: translateY(-10px) scale(1.04);
+      box-shadow: 0 15px 30px var(--shadow-color);
+    }
+    .stat-icon { color: var(--primary-color); font-size: 30px; margin-bottom: 5px; transition: color 0.3s ease; }
+    .stat-number { color: var(--primary-color); font-size: 28px; font-weight: 700; transition: color 0.3s ease; }
+    .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 5px; transition: color 0.3s ease; }
+
+    /* Content Wrapper */
+    .content-wrapper {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px var(--shadow-color);
+      transition: background-color 0.3s, box-shadow 0.3s;
+    }
+    .main-content {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px var(--shadow-color);
+      text-align: center;
+      transition: background-color 0.3s, box-shadow 0.3s;
+    }
+
+    /* Sections */
+    .scroll-section {
+      padding: 40px 0;
+      background-color: var(--section-bg);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+      will-change: opacity, transform;
+    }
+    .scroll-section.is-visible { opacity: 1; transform: translateY(0); }
+    .section-header h2 {
+      color: var(--primary-color);
+      border-bottom: 3px solid var(--primary-color);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      font-size: 28px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .section-content p, .section-content ul, .section-content li, .section-content ol {
+      line-height: 1.6;
+      font-size: 14.5px;
+      text-align: justify;
+      color: var(--text-color);
+      transition: color 0.3s;
+    }
+    .section-content h3 { color: var(--secondary-color); margin-top: 25px; margin-bottom: 10px; transition: color 0.3s; }
+
+    /* Facilities List */
+    .facility-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px 5%;
+      margin-top: 20px;
+    }
+    .facility-list li {
+      background-color: var(--card-bg);
+      padding: 15px;
+      border-left: 4px solid var(--primary-color);
+      border-radius: 4px;
+      box-shadow: 0 2px 4px var(--shadow-color);
+      transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.3s, border-left-color 0.3s, box-shadow 0.3s;
+      will-change: transform;
+      border: 1px solid var(--border-color);
+
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: 100px;
+    }
+    .facility-list li:hover {
+        transform: translateX(8px) scale(1.01);
+        border-left: 6px solid var(--accent-color);
+        box-shadow: 0 4px 8px var(--shadow-color);
+    }
+
+    body.dark-mode .facility-list li { background-color: var(--section-bg); }
+
+    /* Profil Styles */
+    #profil .profile-content { display: flex; gap: 30px; align-items: flex-start; flex-wrap: wrap; }
+    #profil .image-section { flex: 4; min-width: 250px; }
+    #profil .text-section { flex: 6; }
+
+    #profil .image-section img {
+      width: 100%; max-height: 350px; object-fit: cover; border-radius: 8px;
+      border: 3px solid var(--secondary-color); transition: border-color 0.3s;
+    }
+    #profil .text-section ol { margin-left: 20px; }
+
+    /* OSIS Grid */
+    .osis-grid, .staff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 20px; }
+
+    .osis-card {
+      background: var(--primary-color);
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      transition: transform 0.3s ease, background-color 0.3s, box-shadow 0.3s;
+      will-change: transform;
+      box-shadow: 0 4px 8px var(--shadow-color);
+    }
+
+    .osis-card h4, .osis-card p {
+      color: white !important;
+    }
+
+    .osis-card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px var(--shadow-color); }
+
+    /* KARTU KETUA */
+    .osis-card.ketua {
+      background: var(--accent-color);
+      border: 2px solid gold;
+    }
+
+    body.dark-mode .osis-card { background: #5a0000; }
+    body.dark-mode .osis-card.ketua {
+      background: #8B4513;
+      border-color: #ffd700;
+    }
+
+    /* Staff Grid */
+    .staff-card {
+      background-color: var(--card-bg); padding: 15px; border-radius: 8px; border: 1px solid var(--border-color);
+      box-shadow: 0 2px 5px var(--shadow-color);
+      transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s, background-color 0.3s;
+      will-change: transform;
+    }
+    .staff-card:hover { transform: translateY(-3px); box-shadow: 0 6px 15px var(--shadow-color); }
+    .staff-card h4 { color: var(--primary-color); border-bottom: 2px solid var(--border-color); padding-bottom: 5px; margin-bottom: 5px; transition: color 0.3s, border-color 0.3s; }
+
+    .staff-card.kepsek { background-color: #fff8e1; border: 2px solid gold; }
+    body.dark-mode .staff-card.kepsek {
+      background-color: #423600;
+      border-color: #ffd700;
+    }
+    body.dark-mode .staff-card.kepsek h4, body.dark-mode .staff-card.kepsek li, body.dark-mode .staff-card.kepsek strong { color: white; }
+
+    .staff-detail-list { list-style: none; padding: 0; margin-top: 10px; font-size: 13.5px; }
+    .staff-detail-list li { color: var(--text-color); margin-bottom: 4px; transition: color 0.3s; }
+    .staff-detail-list li strong { color: var(--secondary-color); transition: color 0.3s; }
+
+    /* Prestasi Section Styling */
+    .prestasi-card {
+        background-color: var(--highlight-color);
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        border: 2px solid var(--primary-color);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, background-color 0.3s, border-color 0.3s;
+        will-change: transform;
+    }
+    .prestasi-card:hover {
+        transform: scale(1.01);
+    }
+
+    /* Modifikasi Gambar di Prestasi Card */
+    .prestasi-card img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid var(--primary-color);
+        flex-shrink: 0;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        transition: border-color 0.3s, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+    }
+    .prestasi-card img:hover {
+        transform: scale(1.1);
+    }
+
+    /* Social Media Sidebar */
+    .social-media {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        z-index: 10000;
+    }
+    .social-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 20px;
+        text-decoration: none;
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        will-change: transform;
+    }
+    .social-icon:hover {
+        transform: scale(1.2) rotate(5deg);
+    }
+
+    /* Footer */
+    footer {
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+        margin-top: 50px;
+        font-size: 14px;
+        transition: background-color 0.3s;
+    }
+
+    /* CSS Class untuk Highlight Pencarian */
+    .highlight-search {
+      background-color: var(--highlight-color);
+      padding: 2px;
+      border-radius: 3px;
+      border: 1px solid var(--primary-color);
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    /* ==================================== */
+    /* Lightbox/Modal (NEW) */
+    /* ==================================== */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10001;
+      padding-top: 50px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.9);
+      animation: fadeIn 0.3s;
+    }
+
+    /* Wrapper untuk konten modal (gambar/video) */
+    .modal-content-wrapper {
+        margin: auto;
+        display: block;
+        width: 90%;
+        max-width: 450px; /* Default max-width for vertical video / small image */
+        animation: zoomIn 0.3s;
+        border-radius: 8px;
+        position: relative;
+    }
+
+    /* Style untuk Gambar di dalam modal */
+    .modal-content-wrapper img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 8px;
+    }
+
+    /* Style untuk Video (iframe) di dalam modal agar responsif */
+    .video-modal-container-9-16 {
+        position: relative;
+        /* 177.77% adalah (16 / 9) * 100% untuk aspek rasio 9:16 (Vertikal) */
+        padding-bottom: 177.77%;
+        height: 0;
+        overflow: hidden;
+        width: 100%;
+    }
+    .video-modal-container-16-9 {
+        position: relative;
+        /* 56.25% adalah (9 / 16) * 100% untuk aspek rasio 16:9 (Horizontal) */
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+        width: 100%;
+    }
+    .video-modal-container-9-16 iframe, .video-modal-container-16-9 iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+    }
+
+
+    /* Tombol Tutup (X) */
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 35px;
+      color: #f1f1f1;
+      font-size: 40px;
+      font-weight: bold;
+      transition: 0.3s;
+      cursor: pointer;
+      opacity: 0.8;
+      z-index: 10002; /* Pastikan di atas iframe video */
+    }
+
+    .close:hover,
+    .close:focus {
+      color: #bbb;
+      text-decoration: none;
+      cursor: pointer;
+      opacity: 1;
+    }
+
+    /* ==================================== */
+    /* GALERI BARU (Unified) */
+    /* ==================================== */
+
+    /* Kelas umum untuk semua item galeri (foto dan video) */
+    .gallery-item {
+        cursor: pointer;
+        transition: transform 0.3s;
+        border-radius: 5px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+    }
+    .gallery-item:hover {
+        transform: scale(1.05);
+    }
+
+    /* Styling khusus untuk thumbnail video (agar terlihat seperti video) */
+    .video-item {
+        background-color: #333;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    /* Thumbnail image di dalam video item (untuk background) */
+    .video-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.8; /* Sedikit gelap saja, karena thumbnail sudah dari YouTube */
+        border-radius: 5px;
+    }
+    /* Ikon Play di tengah thumbnail video */
+    .play-icon {
+        color: white;
+        font-size: 50px;
+        position: absolute;
+        z-index: 10;
+        pointer-events: none;
+        opacity: 0.9;
+        text-shadow: 0 0 10px rgba(0,0,0,0.9);
+    }
+
+
+    /* Animasi */
+    @keyframes slideDownFade { to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideUpFade { to { opacity: 1; transform: translateY(0); } }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes zoomIn { from { transform: scale(0.8); } to { transform: scale(1); } }
+  </style>
+</head>
+
+<body>
+  <div id="page-wrapper">
+    <nav>
+      <div class="nav-container">
+        <div class="nav-left">
+          <a href="#hero-section" class="nav-link active">Sekolahku</a>
+          <a href="#profil" class="nav-link">Profil</a>
+          <a href="#staff-section" class="nav-link">Guru & Staf</a>
+          <a href="#osis-section" class="nav-link">OSIS</a>
+
+          <div class="dropdown">
+            <a class="dropdown-btn">Profil & Prestasi Kelas <span style="font-size: 8px;">▼</span></a>
+            <div class="dropdown-content">
+              <a href="#kelas-7-section" class="nav-link">Kelas 7</a>
+              <a href="#kelas-8-section" class="nav-link">Kelas 8</a>
+              <a href="#kelas-9-section" class="nav-link">Kelas 9</a>
+              <a href="#mantan-juara-section" class="nav-link">Galeri Mantan Juara</a>
+              </div>
+          </div>
+
+          <a href="#fasilitas-section" class="nav-link">Fasilitas</a>
+          <a href="#galeri-section" class="nav-link">Galeri</a>
+          <a href="#kontak-section" class="nav-link">Kontak</a>
+        </div>
+
+        <div class="nav-right-group">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari info... (Enter)">
+          </div>
+          <button id="theme-toggle" class="theme-toggle-btn" title="Ganti Mode (Terang/Gelap)">🌙</button>
+        </div>
+      </div>
+    </nav>
+
+    <section id="beranda">
+      <div class="hero" id="hero-section">
+        <div class="hero-content">
+          <h1>SMP KR PELANGI KASIH</h1>
+          <p>Selamat datang di sekolah kami. Kami berkomitmen untuk memberikan pendidikan terbaik bagi generasi penerus bangsa.</p>
+        </div>
+        <div class="watermark">KASIH</div>
+        <a href="#stats-anchor" class="scroll-down">&#x25BC;</a>
+      </div>
+
+      <div class="stats-container" id="stats-anchor">
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-icon">🎓</div>
+            <div class="stat-number">60</div>
+            <div class="stat-label">Siswa Maksimum</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👨‍🏫</div>
+            <div class="stat-number">10+</div>
+            <div class="stat-label">Guru & Staf Pengajar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🏢</div>
+            <div class="stat-number">3</div>
+            <div class="stat-label">Kelas Aktif Belajar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🌐</div>
+            <div class="stat-number">3</div>
+            <div class="stat-label">Zona Wi-Fi Aktif</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <h2>Pengumuman Penting</h2>
+        <p>Gulir ke bawah untuk melihat informasi sekolah. Kami menyambut siswa baru tahun ajaran 2025/2026! Informasi PPDB dapat ditemukan di bagian Kontak.</p>
+      </div>
+    </section>
+
+    <section id="profil" class="scroll-section">
+      <div class="content-wrapper">
+        <div class="profile-card">
+          <div class="section-header"><h2>Profil Organisasi</h2></div>
+          <div class="profile-content">
+            <div class="image-section"><img src="https://files.catbox.moe/vg9my9.jpg" alt="Bangunan Sekolah"></div>
+            <div class="text-section">
+              <h3>Sejarah SMP KR Pelangi Kasih</h3>
+              <p>SMP KR Pelangi Kasih didirikan pada tahun <strong>2017</strong> dengan semangat untuk menyediakan pendidikan berbasis nilai-nilai kasih dan kepedulian. Sekolah kami merupakan <strong>Sekolah Penggerak</strong> yang secara aktif mengimplementasikan <strong>Kurikulum Merdeka</strong>.</p>
+              <h3 id="visi-misi-anchor">Visi & Misi</h3>
+              <p><strong>Visi:</strong> Menjadi sekolah Kristen terdepan yang menghasilkan lulusan unggul dalam iman, ilmu, dan pelayanan.</p>
+              <p><strong>Misi:</strong></p>
+              <ol>
+                <li>Menyelenggarakan proses pembelajaran yang kreatif, inovatif, dan berpusat pada siswa (sesuai Kurikulum Merdeka).</li>
+                <li>Membangun karakter Kristiani yang kuat melalui pembiasaan dan teladan.</li>
+                <li>Mengembangkan potensi akademik dan non-akademik siswa secara optimal.</li>
+                <li>Menciptakan lingkungan sekolah yang disiplin, bersih, dan penuh kasih.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="staff-section" class="scroll-section">
+      <div class="content-wrapper">
+        <div class="section-content">
+          <div class="section-header"><h2>Tim Guru & Staf Kami</h2></div>
+          <p>Kami bangga dengan tim pendidik dan staf yang berdedikasi tinggi.</p>
+          <div class="staff-grid">
+            <div class="staff-card kepsek"><h4>Mr. Irwan 👑</h4><ul class="staff-detail-list"><li><strong>Jabatan:</strong> Kepala Sekolah</li><li><strong>Mata Pelajaran:</strong> Matematika, IPA</li><li><strong>Extra:</strong> -</li></ul></div>
+            <div class="staff-card"><h4>Mr. Ian</h4><ul class="staff-detail-list"><li><strong>Mata Pelajaran:</strong> Informatika, Matematika</li><li><strong>Extra:</strong> -</li></ul></div>
+            <div class="staff-card"><h4>Ms. Yohana (Admistrasi) 📝</h4><ul class="staff-detail-list"><li><strong>Mata Pelajaran:</strong> IPA, Agama Kristen</li><li><strong>Tugas Tambahan:</strong> Administrasi Sekolah</li></ul></div>
+            <div class="staff-card"><h4>Ms. Nova</h4><ul class="staff-detail-list"><li><strong>Mata Pelajaran:</strong> Bahasa Indonesia, Agama Kristen</li><li><strong>Extra:</strong> -</li></ul></div>
+            <div class="staff-card"><h4>Mr. Radit</h4><ul class="staff-detail-list"><li><strong>Mata Pelajaran:</strong> Olahraga</li><li><strong>Extra:</strong> Pramuka</li></ul></div>
+            <div class="staff-card"><h4>Ms. Deby</h4><ul class="staff-detail-list"><li><strong>Mata Pelajaran:</strong> Bahasa Inggris</li><li><strong>Extra:</strong> -</li></ul></div>
+            <div class="staff-card"><h4>Mr. Mawas</h4><ul class="staff-detail-list"><li><strong>Mata Pelajaran:</strong> Bahasa Jawa</li><li><strong>Extra:</strong> -</li></ul></div>
+            <div class="staff-card"><h4>Ms. Marisa</h4><ul class="staff-detail-list"><li><strong>Mata Pelajaran:</strong> IPS, Seni Musik</li><li><strong>Extra:</strong> Menyanyi</li></ul></div>
+            <div class="staff-card"><h4>Ms. Ika</h4><ul class="staff-detail-list"><li><strong>Mata Pelajaran:</strong> Seni Rupa</li><li><strong>Extra:</strong> -</li></ul></div>
+            <div class="staff-card"><h4>Ms. Dian</h4><ul class="staff-detail-list"><li><strong>Mata Pelajaran:</strong> Agama Islam</li><li><strong>Extra:</strong> -</li></ul></div>
+            <div class="staff-card"><h4>Mr. Surya</h4><ul class="staff-detail-list"><li><strong>Mata Pelajaran:</strong> PP/PPKN</li><li><strong>Extra:</strong> Musik, Sepak Bola</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="osis-section" class="scroll-section">
+      <div class="content-wrapper">
+        <div class="section-content">
+          <div class="section-header"><h2>Organisasi Siswa Intra Sekolah (OSIS)</h2></div>
+          <h3>Pengertian OSIS</h3>
+          <p><strong>OSIS</strong> adalah singkatan dari <strong>Organisasi Siswa Intra Sekolah</strong>. OSIS merupakan satu-satunya organisasi kesiswaan resmi di sekolah yang diakui oleh Kementerian Pendidikan. Organisasi ini berfungsi sebagai <strong>wadah pembinaan kepemimpinan siswa</strong>, menampung aspirasi, serta merencanakan dan melaksanakan kegiatan ekstrakurikuler. Melalui OSIS, siswa belajar berorganisasi, berkolaborasi, dan bertanggung jawab dalam memajukan lingkungan sekolah.</p>
+          <h3>Struktur Pengurus OSIS Tahun Ajaran 2025/2026</h3>
+          <div class="osis-grid">
+            <div class="osis-card"><h4>Mr. Irwan</h4><p>Kepala Sekolah</p></div>
+            <div class="osis-card ketua"><h4>Qieen</h4><p>Ketua Osis</p></div>
+            <div class="osis-card"><h4>Helen</h4><p>Wakil Ketua Osis</p></div>
+            <div class="osis-card"><h4>Vivica</h4><p>Sekretaris</p></div>
+            <div class="osis-card"><h4>Tiffany</h4><p>Bendahara</p></div>
+            <div class="osis-card"><h4>Angie</h4><p>Sekbid Agama Kristen</p></div>
+            <div class="osis-card"><h4>Gendis</h4><p>Sekbid Agama Islam</p></div>
+            <div class="osis-card"><h4>Steven</h4><p>Sekbid Kesenian & Acara</p></div>
+            <div class="osis-card"><h4>Deven</h4><p>Sekbid Olahraga</p></div>
+            <div class="osis-card"><h4>Rafael</h4><p>Sekbid Dokumentasi</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kelas-7-section" class="scroll-section">
+      <div class="content-wrapper">
+        <div class="section-content">
+          <div class="section-header"><h2>Profil & Prestasi Kelas 7</h2></div>
+          <h3>Informasi Kelas</h3>
+          <p>Kelas 7 merupakan fase transisi SMP. Fokus utama kami adalah memastikan siswa beradaptasi dengan lingkungan baru dan membentuk dasar karakter yang kuat.</p>
+          <ul>
+            <li><strong>Wali Kelas:</strong> Ms. Marisa</li>
+            <li><strong>Jumlah Siswa:</strong> 10 siswa</li>
+            <li><strong>Fokus Pengembangan:</strong> Adaptasi, Kedisiplinan, dan Project P5 Gaya Hidup Berkelanjutan.</li>
+          </ul>
+
+          <h3>Prestasi Terbaru Kelas 7</h3>
+          <div class="prestasi-card">
+            <img class="image-with-lightbox"
+                 src="https://files.catbox.moe/n81lgq.webp"
+                 data-full-img="https://files.catbox.moe/n81lgq.webp"
+                 alt="Margareta Angie Puspita Wati">
+            <div>
+              <h3>JUARA 1 Lomba Baca Berita</h3>
+              <p style="font-weight: bold;">smppelangikasih SELAMAT!!!</p>
+              <p>untuk Margareta Angie Puspita Wati, siswi kelas VII yang baru aja menyabet JUARA 1 Lomba Baca Berita di Festival Bulan Bahasa Tingkat SMP Swasta Se-Kabupaten Lumajang 2025!</p>
+              <p>Bukan cuma pintar ngomong tapi juga berani tampil, berjiwa juara, dan penuh inspirasi! Keep shining, Angie! The mic is yours!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kelas-8-section" class="scroll-section">
+      <div class="content-wrapper">
+        <div class="section-content">
+          <div class="section-header"><h2>Profil & Prestasi Kelas 8</h2></div>
+          <p>Kelas 8 adalah fase eksplorasi dan pembentukan kepemimpinan. Siswa didorong untuk mengambil peran aktif di sekolah. </p>
+          <h3>Informasi Kelas:</h3>
+          <ul>
+            <li><strong>Wali Kelas:</strong> Mr. Radit</li>
+            <li><strong>Jumlah Siswa:</strong> 19 siswa</li>
+            <li><strong>Fokus Pengembangan:</strong> Kepemimpinan, Kolaborasi, dan Project P5 Kewirausahaan.</li>
+          </ul>
+          <p>(Belum ada prestasi terbaru untuk kelas ini.)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kelas-9-section" class="scroll-section">
+      <div class="content-wrapper">
+        <div class="section-content">
+          <div class="section-header"><h2>Profil & Prestasi Kelas 9</h2></div>
+          <p>Kelas 9 adalah tahun penentuan dan persiapan menuju jenjang pendidikan berikutnya. Fokus beralih pada pencapaian dan kesiapan karir/studi.</p>
+          <h3>Informasi Kelas:</h3>
+          <ul>
+            <li><strong>Wali Kelas:</strong> Ms. Nova</li>
+            <li><strong>Jumlah Siswa:</strong> 13 siswa</li>
+            <li><strong>Fokus Pengembangan:</strong> Bimbingan Karir Intensif, Penyusunan Portofolio, dan Project P5 Pelayanan Masyarakat.</li>
+          </ul>
+          <p>(Belum ada prestasi terbaru untuk kelas ini.)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mantan-juara-section" class="scroll-section">
+      <div class="content-wrapper">
+        <div class="section-content">
+          <div class="section-header"><h2>Galeri Mantan Juara 🏆</h2></div>
+          <p>Kumpulan foto alumni kami yang pernah meraih prestasi membanggakan saat bersekolah di SMP KR Pelangi Kasih. Mereka adalah inspirasi bagi generasi penerus!</p>
+          <div id="mantan-juara-gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 30px;">
+
+            <img class="gallery-item image-with-lightbox"
+                 src="https://files.catbox.moe/my62ms.jpg"
+                 data-full-img="https://files.catbox.moe/my62ms.jpg"
+                 alt="Mantan Juara 1 - Lomba Cerdas Cermat">
+
+            <img class="gallery-item image-with-lightbox"
+                 src="https://files.catbox.moe/i2d2bj.jpg"
+                 data-full-img="https://files.catbox.moe/i2d2bj.jpg"
+                 alt="Mantan Juara 2 - Kompetisi Sains">
+                 
+            <img class="gallery-item image-with-lightbox"
+                 src="https://files.catbox.moe/k2hl4c.jpg"
+                 data-full-img="https://files.catbox.moe/k2hl4c.jpg"
+                 alt="Mantan Juara 5 - Lomba Pidato Bahasa Inggris">
+
+            <img class="gallery-item image-with-lightbox"
+                 src="https://files.catbox.moe/eief33.jpg"
+                 data-full-img="https://files.catbox.moe/eief33.jpg"
+                 alt="Mantan Juara 3 - Lomba Menyanyi">
+
+            <img class="gallery-item image-with-lightbox"
+                 src="https://files.catbox.moe/apfc1b.jpg"
+                 data-full-img="https://files.catbox.moe/apfc1b.jpg"
+                 alt="Mantan Juara 4 - Lomba Olahraga">
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="fasilitas-section" class="scroll-section">
+      <div class="content-wrapper">
+        <div class="section-content">
+          <div class="section-header"><h2>Fasilitas Sekolah Kami</h2></div>
+          <p>Kami menyediakan berbagai fasilitas pendukung modern yang dirancang untuk mendukung pembelajaran interaktif, pengembangan minat bakat, serta kenyamanan dan kesehatan siswa. Total <strong>3 ruang kelas</strong> kami dirawat dengan baik dan berkapasitas maksimal <strong>20 siswa</strong> per kelas untuk menjamin fokus belajar yang optimal.</p>
+          <ul class="facility-list">
+            <li><strong>Ruang Kantor Guru</strong><p>Area kerja yang nyaman bagi para pendidik, dilengkapi koneksi internet <strong>Wi-Fi C</strong> berkecepatan tinggi untuk menunjang kegiatan administrasi dan pembelajaran digital.</p></li>
+            <li><strong>Ruang Kepala Sekolah</strong><p>Ruangan resmi untuk penerimaan tamu, rapat koordinasi penting, dan pusat pengambilan keputusan strategis sekolah.</p></li>
+            <li><strong>Ruang OSIS</strong><p>Markas kegiatan Organisasi Siswa Intra Sekolah (OSIS) sebagai pusat perencanaan program kerja, diskusi, dan pertemuan rutin pengurus OSIS.</p></li>
+            <li><strong>Ruang UKS (Unit Kesehatan Sekolah)</strong><p>Fasilitas kesehatan dasar yang lengkap dengan peralatan P3K dan tempat istirahat sementara untuk menangani kondisi kesehatan darurat siswa di sekolah.</p></li>
+            <li><strong>Ruang Komputer 💻</strong><p>Laboratorium khusus yang berfungsi sebagai fasilitas TIK, kegiatan digital, dan coding. Dilengkapi dengan komputer yang memadai untuk praktik siswa.</p></li>
+            <li><strong>Perpustakaan</strong><p>Ruang tenang yang menyediakan koleksi buku fiksi, non-fiksi, dan referensi pelajaran yang terus diperbarui, menciptakan budaya membaca yang kuat.</p></li>
+            <li><strong>Aula 🎊</strong><p>Ruangan serbaguna berkapasitas besar, digunakan untuk acara sekolah, seminar, pentas seni, dan kegiatan berkumpul lainnya.</p></li>
+            <li><strong>Ruang Agama Islam 🕌</strong><p>Fasilitas khusus yang bersih dan nyaman untuk ibadah sholat dan kegiatan keagamaan lainnya bagi siswa dan guru muslim.</p></li>
+            <li><strong>Toilet Siswa & Guru</strong><p>Area sanitasi yang selalu dijaga kebersihannya dan terawat dengan baik untuk memastikan kenyamanan dan kesehatan seluruh warga sekolah.</p></li>
+            <li><strong>Lapangan Multifungsi</strong><p>Area terbuka yang luas, digunakan untuk kegiatan olahraga (seperti basket dan futsal), upacara bendera, dan acara outdoor sekolah.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri-section" class="scroll-section">
+      <div class="content-wrapper">
+        <div class="section-content">
+          <div class="section-header"><h2>Galeri Kegiatan Sekolah</h2></div>
+          <p>Tonton momen kegiatan kami di bawah. Koleksi foto terbaik kami juga tersedia, tetapi untuk melihat kegiatan kami yang ebih lengkap , silakan kunjungi akun TikTok, Instagram , atau YouTube kami!</p>
+          <div id="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 30px;">
+
+            <div class="gallery-item video-item video-with-lightbox"
+                 data-embed-url="https://www.youtube.com/embed/qIYTQGrZF80?autoplay=1&controls=0&modestbranding=1&rel=0&showinfo=0"
+                 data-aspect="vertical"
+                 style="height: 150px;">
+                <span class="play-icon">▶</span>
+                <img src="https://img.youtube.com/vi/qIYTQGrZF80/0.jpg" alt="Thumbnail Video Kegiatan 1" style="width: 100%; height: 100%; object-fit: cover; border-radius: 5px;">
+            </div>
+
+            <div class="gallery-item video-item video-with-lightbox"
+                 data-embed-url="https://www.youtube.com/embed/fQ3elliJ1FI?autoplay=1&controls=0&modestbranding=1&rel=0&showinfo=0"
+                 data-aspect="vertical"
+                 style="height: 150px;">
+                <span class="play-icon">▶</span>
+                 <img src="https://img.youtube.com/vi/fQ3elliJ1FI/0.jpg" alt="Thumbnail Video Kegiatan 2" style="width: 100%; height: 100%; object-fit: cover; border-radius: 5px;">
+            </div>
+
+            <img class="gallery-item image-with-lightbox" src="https://files.catbox.moe/h5k30n.jpg" data-full-img="https://files.catbox.moe/h5k30n.jpg" alt="Kegiatan Sekolah 1">
+
+            <div class="gallery-item video-item video-with-lightbox"
+                 data-embed-url="https://www.youtube.com/embed/Qe2q4YSiR4Q?autoplay=1&controls=0&modestbranding=1&rel=0&showinfo=0"
+                 data-aspect="horizontal"
+                 style="height: 150px;">
+                <span class="play-icon">▶</span>
+                <img src="https://img.youtube.com/vi/Qe2q4YSiR4Q/0.jpg" alt="Thumbnail Video Kegiatan Baru 1" style="width: 100%; height: 100%; object-fit: cover; border-radius: 5px;">
+            </div>
+
+            <div class="gallery-item video-item video-with-lightbox"
+                 data-embed-url="https://www.youtube.com/embed/Dqryki-bK-k?autoplay=1&controls=0&modestbranding=1&rel=0&showinfo=0"
+                 data-aspect="horizontal"
+                 style="height: 150px;">
+                <span class="play-icon">▶</span>
+                <img src="https://img.youtube.com/vi/Dqryki-bK-k/0.jpg" alt="Thumbnail Video Kegiatan Baru 2" style="width: 100%; height: 100%; object-fit: cover; border-radius: 5px;">
+            </div>
+
+            <div class="gallery-item video-item video-with-lightbox"
+                 data-embed-url="https://www.youtube.com/embed/ftXe3fzTCFc?autoplay=1&controls=0&modestbranding=1&rel=0&showinfo=0"
+                 data-aspect="horizontal"
+                 style="height: 150px;">
+                <span class="play-icon">▶</span>
+                <img src="https://img.youtube.com/vi/ftXe3fzTCFc/0.jpg" alt="Thumbnail Video Kegiatan Baru 3" style="width: 100%; height: 100%; object-fit: cover; border-radius: 5px;">
+            </div>
+
+            <div class="gallery-item video-item video-with-lightbox"
+                 data-embed-url="https://www.youtube.com/embed/0KwZW76cqqg?autoplay=1&controls=0&modestbranding=1&rel=0&showinfo=0"
+                 data-aspect="horizontal"
+                 style="height: 150px;">
+                <span class="play-icon">▶</span>
+                <img src="https://img.youtube.com/vi/0KwZW76cqqg/0.jpg" alt="Thumbnail Video Kegiatan Baru 4" style="width: 100%; height: 100%; object-fit: cover; border-radius: 5px;">
+            </div>
+
+            <img class="gallery-item image-with-lightbox"
+                 src="https://files.catbox.moe/do7cd9.jpg"
+                 data-full-img="https://files.catbox.moe/do7cd9.jpg"
+                 alt="Kegiatan Sekolah 3">
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak-section" class="scroll-section">
+      <div class="content-wrapper">
+        <div class="section-content">
+          <div class="section-header"><h2>Kontak & Informasi PPDB</h2></div>
+          <p>Hubungi kami untuk informasi pendaftaran.</p>
+          <h3>Informasi Kontak</h3>
+          <p>
+            <strong>Alamat:</strong> Jalan Kelud No. 64, Pasirian, Kabupaten Lumajang, Jawa Timur<br>
+            <strong>Telepon/WhatsApp:</strong> +62 823-3682-0001 (Hubungi melalui WhatsApp di sini)<br>
+            <strong>Instagram:</strong> @smppelangikasih<br>
+            <strong>TikTok:</strong> @smppelangikasih<br>
+            <strong>Email:</strong> info@smppk.sch.id<br>
+            <strong>Jam Operasional:</strong> Senin - Jumat
+            </p>
+          <h3>Pendaftaran Siswa Baru (PPDB)</h3>
+          <p>
+            Informasi lengkap mengenai pendaftaran siswa baru (PPDB) untuk tahun ajaran berikutnya dapat ditanyakan langsung kepada panitia.
+            <br><br>
+            Untuk mendapatkan jadwal, formulir, dan prosedur PPDB yang terbaru:
+            <br>
+            <ul style="list-style: none; padding-left: 0; margin-top: 10px;">
+              <li><strong style="color: var(--primary-color);">WhatsApp (WA):</strong> Klik ikon telepon di sidebar sebelah kanan Anda.</li>
+              <li><strong style="color: var(--primary-color);">Email:</strong> info@smppk.sch.id</li>
+            </ul>
+            Kami siap membantu Anda!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-content">
+        <p>&copy; 2025 SMP KR Pelangi Kasih. All Rights Reserved.</p>
+        <p>Didesain oleh Tomy Adista Sanjaya untuk SMP KR Pelangi Kasih.</p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="social-media">
+    <a href="https://www.instagram.com/smppelangikasih" target="_blank" class="social-icon instagram" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);" title="Instagram">📷</a>
+    <a href="https://wa.me/6282336820001" target="_blank" class="social-icon whatsapp" style="background: #25D366;" title="WhatsApp"><span style="font-size: 18px;">&#9990;</span></a>
+    <a href="https://www.tiktok.com/@smppelangikasih" target="_blank" class="social-icon tiktok" style="background: #000000;" title="TikTok">🎵</a>
+    <a href="https://www.youtube.com/@pelangikasihpasirian8879" target="_blank" class="social-icon youtube" style="background: #FF0000;" title="YouTube">▶️</a>
+  </div>
+
+  <div id="myModal" class="modal">
+    <span class="close" id="closeModal">&times;</span>
+    <div class="modal-content-wrapper" id="modalContentWrapper">
+        </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      const pageWrapper = document.getElementById('page-wrapper');
+
+      // === FUNGSI UTAMA UNTUK MENGATUR TINGGI BODY (MENGHILANGKAN BLANK SPACE) ===
+      function setBodyHeight() {
+          const wrapperHeight = pageWrapper.scrollHeight;
+          const visualHeight = wrapperHeight / 2;
+          const BUFFER = 100;
+          const finalBodyHeight = visualHeight + BUFFER;
+
+          document.body.style.height = `${finalBodyHeight}px`;
+          document.body.style.overflowY = 'scroll';
+      }
+
+      setBodyHeight();
+      window.addEventListener('resize', setBodyHeight);
+
+
+      // 1. Scroll Reveal (TETAP)
+      const scrollSections = document.querySelectorAll('.scroll-section');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+      scrollSections.forEach(section => observer.observe(section));
+
+      // 2. Navigasi Aktif
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const navElement = document.querySelector('nav');
+      const visualHeaderHeight = navElement.offsetHeight;
+      const HEADER_OFFSET_SCALED = visualHeaderHeight * 2;
+
+      window.addEventListener('scroll', () => {
+        let current = '';
+        const scaledScrollY = window.scrollY * 2;
+
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+
+          if (scaledScrollY >= sectionTop - HEADER_OFFSET_SCALED - 100) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        if(current === 'beranda') current = 'hero-section';
+        if (window.scrollY === 0) current = 'hero-section';
+
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          const linkTargetId = link.getAttribute('href').substring(1);
+
+          if (linkTargetId === current) {
+              link.classList.add('active');
+          } else if (linkTargetId === 'visi-misi-anchor' && current === 'profil') {
+              if (link.getAttribute('href') === '#profil') {
+                  link.classList.add('active');
+              }
+          }
+        });
+
+        const dropdownAnchor = document.querySelector('.dropdown a');
+        if (current && (current.includes('kelas') || current.includes('mantan-juara'))) {
+            dropdownAnchor.classList.add('active');
+        } else {
+            dropdownAnchor.classList.remove('active');
+        }
+      });
+
+      // 3. Scroll Behavior Override (Dioptimalkan menggunakan CSS scroll-behavior: smooth;)
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+              const targetId = this.getAttribute('href').substring(1);
+              const targetElement = document.getElementById(targetId);
+
+              if (targetElement) {
+                  e.preventDefault();
+
+                  // Hitung posisi scroll yang disesuaikan dengan scaling (agar ada offset di bawah navbar)
+                  const targetPosition = targetElement.offsetTop - HEADER_OFFSET_SCALED;
+
+                  // Gunakan fungsi scroll bawaan browser. CSS handle 'smooth'
+                  window.scrollTo({
+                      top: targetPosition / 2, // Bagi 2 karena scaling 0.5x
+                      behavior: 'smooth'
+                  });
+              }
+          });
+      });
+
+
+      // 4. Mode Gelap (TETAP)
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const body = document.body;
+      if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark-mode');
+        themeToggleBtn.innerHTML = '☀️';
+      } else {
+        themeToggleBtn.innerHTML = '🌙';
+      }
+      themeToggleBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        if (body.classList.contains('dark-mode')) {
+          localStorage.setItem('theme', 'dark');
+          themeToggleBtn.innerHTML = '☀️';
+        } else {
+          localStorage.setItem('theme', 'light');
+          themeToggleBtn.innerHTML = '🌙';
+        }
+      });
+
+      // 5. Fitur Pencarian (Highlighting Ditingkatkan)
+      const searchInput = document.getElementById('searchInput');
+
+      searchInput.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          const query = searchInput.value.toLowerCase().trim();
+          if (!query) return;
+
+          // Hapus semua highlight sebelumnya
+          document.querySelectorAll('.highlight-search').forEach(el => {
+              const content = el.innerHTML.replace(/<span[^>]*class="highlight-search"[^>]*>(.*?)<\/span>/gi, '$1');
+              el.innerHTML = content;
+          });
+
+          const searchableElements = document.querySelectorAll('.section-content p, .section-content li, .staff-card h4, .osis-card h4, h2, h3');
+          let found = false;
+
+          for (let el of searchableElements) {
+              const originalText = el.textContent;
+              const lowerCaseText = originalText.toLowerCase();
+
+              if (lowerCaseText.includes(query)) {
+                  // SCROLL ke elemen yang ditemukan
+                  const closestSection = el.closest('.scroll-section');
+                  if (closestSection) {
+                    const targetPosition = closestSection.offsetTop - HEADER_OFFSET_SCALED;
+                    window.scrollTo({
+                        top: targetPosition / 2,
+                        behavior: 'smooth'
+                    });
+                  }
+
+                  // Highlight teks yang ditemukan
+                  const regex = new RegExp(`(${query})`, 'gi');
+                  el.innerHTML = originalText.replace(regex, '<span class="highlight-search" style="background-color: var(--highlight-color); color: inherit; padding: 1px 3px; border-radius: 3px; border: 1px solid var(--primary-color);">$1</span>');
+
+                  found = true;
+
+                  // Hapus highlight setelah 3 detik
+                  setTimeout(() => {
+                      const resetContent = el.innerHTML.replace(/<span[^>]*class="highlight-search"[^>]*>(.*?)<\/span>/gi, '$1');
+                      el.innerHTML = resetContent;
+                  }, 3000);
+
+                  break;
+              }
+          }
+
+          if (!found) { alert('Kata kunci tidak ditemukan. Coba kata lain!'); }
+          searchInput.value = '';
+        }
+      });
+
+      // 6. Universal Lightbox/Modal functionality (Diperbarui untuk Foto dan Video)
+      const modal = document.getElementById('myModal');
+      const modalContentWrapper = document.getElementById("modalContentWrapper");
+      const closeBtn = document.getElementById("closeModal");
+
+      // Mengambil semua elemen yang bisa diklik untuk modal (prestasi dan galeri)
+      const clickableItems = document.querySelectorAll('.image-with-lightbox, .video-with-lightbox');
+
+      clickableItems.forEach(item => {
+          item.onclick = function(){
+              modal.style.display = "block";
+              document.body.style.overflow = "hidden";
+              modalContentWrapper.innerHTML = ''; // Hapus konten sebelumnya
+
+              // LOGIKA UNTUK MENAMPILkan KONTEN SESUAI TIPE
+              if (this.classList.contains('image-with-lightbox')) {
+                  // Handle klik foto
+                  const fullImgSrc = this.tagName === 'IMG' ? this.getAttribute('data-full-img') : this.querySelector('img').getAttribute('data-full-img');
+
+                  // Set max-width untuk gambar di modal agar lebih besar
+                  modalContentWrapper.style.maxWidth = '800px';
+
+                  const img = document.createElement('img');
+                  img.src = fullImgSrc;
+                  modalContentWrapper.appendChild(img);
+              } else if (this.classList.contains('video-with-lightbox')) {
+                  // Handle klik video
+                  const embedUrl = this.getAttribute('data-embed-url');
+                  const aspect = this.getAttribute('data-aspect');
+                  let containerClass = 'video-modal-container-9-16'; // Default ke 9:16 (Vertical)
+
+                  if (aspect === 'horizontal') {
+                      // Set max-width untuk video horizontal (16:9) agar lebih besar
+                      modalContentWrapper.style.maxWidth = '900px';
+                      containerClass = 'video-modal-container-16-9';
+                  } else {
+                      // Set max-width untuk video vertikal (9:16)
+                      modalContentWrapper.style.maxWidth = '450px';
+                  }
+
+                  // Buat kontainer video responsif di dalam modal
+                  modalContentWrapper.innerHTML = `
+                      <div class="${containerClass}">
+                          <iframe src="${embedUrl}"
+                                  frameborder="0"
+                                  allow="autoplay; fullscreen; encrypted-media; gyroscope; picture-in-picture"
+                                  allowfullscreen
+                                  title="Embedded YouTube Video">
+                          </iframe>
+                      </div>
+                  `;
+              }
+          }
+      });
+
+      // Tutup modal saat tombol X ditekan
+      closeBtn.onclick = function() {
+          modal.style.display = "none";
+          // Hentikan video (jika ada) saat ditutup
+          modalContentWrapper.innerHTML = '';
+          document.body.style.overflow = "scroll";
+          // Reset max-width setelah ditutup
+          modalContentWrapper.style.maxWidth = ''; // Clear inline style
+      }
+
+      // Tutup modal saat klik di luar area gambar/video
+      modal.onclick = function(event) {
+          if (event.target === modal) {
+              modal.style.display = "none";
+              // Hentikan video (jika ada) saat ditutup
+              modalContentWrapper.innerHTML = '';
+              document.body.style.overflow = "scroll";
+              // Reset max-width setelah ditutup
+              modalContentWrapper.style.maxWidth = ''; // Clear inline style
+          }
+      }
+    });
+  </script>
+</body>
+</html>
